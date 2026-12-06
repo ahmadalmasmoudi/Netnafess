@@ -1,0 +1,24 @@
+// =====================================================================
+//  Hopital.idl - contrat CORBA commun au serveur Python et au client Java
+//  (fichier volontairement sans accents : certains compilateurs IDL
+//   n'acceptent que l'ASCII)
+//  Java   : idlj -fclient -pkgPrefix hopital com.netnafess.corba ...
+//  Python : omniidl -bpython ...
+// =====================================================================
+module hopital {
+
+    // Photographie de l'etat d'un hopital
+    struct EtatHopital {
+        string nom;
+        long   litsLibres;
+        long   pochesSang;
+    };
+
+    interface ServiceHopital {
+        // Etat actuel : lits libres et poches de sang disponibles
+        EtatHopital getEtat();
+
+        // Reserve un lit pour un blesse (identifiant Netnafess) ; false s'il n'y a plus de lit
+        boolean reserverLit(in string idBlesse);
+    };
+};
